@@ -1,0 +1,29 @@
+{
+  "ServiceName": "ai-travel-planner-frontend",
+  "SourceConfiguration": {
+    "AuthenticationConfiguration": {
+      "AccessRoleArn": "__ACCESS_ROLE_ARN__"
+    },
+    "ImageRepository": {
+      "ImageIdentifier": "__FRONTEND_IMAGE_URI__",
+      "ImageRepositoryType": "ECR",
+      "ImageConfiguration": {
+        "Port": "80"
+      }
+    },
+    "AutoDeploymentsEnabled": true
+  },
+  "InstanceConfiguration": {
+    "Cpu": "0.25 vCPU",
+    "Memory": "0.5 GB"
+  },
+  "HealthCheckConfiguration": {
+    "Protocol": "HTTP",
+    "Path": "/",
+    "Interval": 10,
+    "Timeout": 5,
+    "HealthyThreshold": 1,
+    "UnhealthyThreshold": 3
+  },
+  "Tags": [{ "Key": "app", "Value": "ai-travel-planner" }]
+}

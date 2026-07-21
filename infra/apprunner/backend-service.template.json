@@ -1,0 +1,45 @@
+{
+  "ServiceName": "ai-travel-planner-backend",
+  "SourceConfiguration": {
+    "AuthenticationConfiguration": {
+      "AccessRoleArn": "__ACCESS_ROLE_ARN__"
+    },
+    "ImageRepository": {
+      "ImageIdentifier": "__BACKEND_IMAGE_URI__",
+      "ImageRepositoryType": "ECR",
+      "ImageConfiguration": {
+        "Port": "5000",
+        "RuntimeEnvironmentVariables": {
+          "NODE_ENV": "production",
+          "CLIENT_URL": "__CLIENT_URL__"
+        },
+        "RuntimeEnvironmentSecrets": {
+          "SUPABASE_URL": "__SECRET_ARN__:SUPABASE_URL::",
+          "SUPABASE_SERVICE_ROLE_KEY": "__SECRET_ARN__:SUPABASE_SERVICE_ROLE_KEY::",
+          "JWT_ACCESS_SECRET": "__SECRET_ARN__:JWT_ACCESS_SECRET::",
+          "JWT_REFRESH_SECRET": "__SECRET_ARN__:JWT_REFRESH_SECRET::",
+          "OPENAI_API_KEY": "__SECRET_ARN__:OPENAI_API_KEY::",
+          "GOOGLE_MAPS_API_KEY": "__SECRET_ARN__:GOOGLE_MAPS_API_KEY::",
+          "OPENWEATHER_API_KEY": "__SECRET_ARN__:OPENWEATHER_API_KEY::",
+          "AMADEUS_API_KEY": "__SECRET_ARN__:AMADEUS_API_KEY::",
+          "AMADEUS_API_SECRET": "__SECRET_ARN__:AMADEUS_API_SECRET::"
+        }
+      }
+    },
+    "AutoDeploymentsEnabled": true
+  },
+  "InstanceConfiguration": {
+    "Cpu": "1 vCPU",
+    "Memory": "2 GB",
+    "InstanceRoleArn": "__INSTANCE_ROLE_ARN__"
+  },
+  "HealthCheckConfiguration": {
+    "Protocol": "HTTP",
+    "Path": "/api/health",
+    "Interval": 10,
+    "Timeout": 5,
+    "HealthyThreshold": 1,
+    "UnhealthyThreshold": 3
+  },
+  "Tags": [{ "Key": "app", "Value": "ai-travel-planner" }]
+}

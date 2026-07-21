@@ -1,0 +1,24 @@
+import { ApiError } from "../utils/ApiError.js";
+
+/**
+ * Usage: router.post("/route", validate(schema), controller)
+ * `schema` is a Zod object shaped like { body?, params?, query? }.
+ */
+export function validate(schema) {
+  return (req, res, next) => {
+    const result = schema.safeParse({
+      body: req.body,
+      params: req.params,
+      query: req.query,
+    });
+
+    if (!result.success) {
+      const details = result.error.flatten();
+      return next(ApiError.badRequest("Validation failed", details));
+    }
+
+    if (result.data.body) req.body = result.data.body;
+    if (result.data.query) req.query = result.data.query;
+    next();
+  };
+}
